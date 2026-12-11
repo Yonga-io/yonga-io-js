@@ -1,0 +1,68 @@
+{
+  "name": "yonga-js",
+  "version": "0.1.0",
+  "description": "Typed client for the Yonga.io REST API: Turkey's EV charging stations, networks and geography",
+  "license": "MIT",
+  "author": "Kozmoz",
+  "homepage": "https://github.com/kozmozio/yonga-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kozmozio/yonga-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kozmozio/yonga-js/issues"
+  },
+  "keywords": [
+    "yonga",
+    "ev",
+    "charging",
+    "turkey",
+    "epdk",
+    "api",
+    "sdk"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "fixtures:record": "node scripts/record-fixtures.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,10 @@
+# Internal product doc, kept out of the public repo
+yonga-io-js-and-py.md
+
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
