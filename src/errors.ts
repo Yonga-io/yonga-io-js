@@ -1,7 +1,7 @@
 import type { RateLimit } from "./types.js";
 
 export const REGISTER_URL =
-  "https://dash.yonga.io/register?utm_source=github&utm_medium=oss&utm_campaign=yonga-js";
+  "https://dash.yonga.io/register?utm_source=github&utm_medium=oss&utm_campaign=yonga-io-js";
 export const DOCS_URL = "https://yonga.io/docs/";
 export const PRICING_URL = "https://yonga.io/platform/fiyatlandirma/";
 

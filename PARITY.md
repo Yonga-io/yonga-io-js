@@ -45,6 +45,6 @@ Same class names in both: `YongaError`, `YongaConfigError`, `YongaConnectionErro
 
 ## Fixtures
 
-- [ ] `yonga-py/fixtures` matches `yonga-js/fixtures` (`scripts/sync-fixtures.sh --check` in yonga-py CI).
+- [ ] `yonga-io-py/fixtures` matches `yonga-js/fixtures` (`scripts/sync-fixtures.sh --check` in yonga-py CI).
 - [ ] Both suites cover every file in `fixtures/errors/`.
 - [ ] Both READMEs carry the same examples.

@@ -4,13 +4,13 @@
   "description": "Typed client for the Yonga.io REST API: Turkey's EV charging stations, networks and geography",
   "license": "MIT",
   "author": "Kozmoz",
-  "homepage": "https://github.com/kozmozio/yonga-js#readme",
+  "homepage": "https://github.com/kozmozio/yonga-io-js#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kozmozio/yonga-js.git"
+    "url": "git+https://github.com/kozmozio/yonga-io-js.git"
   },
   "bugs": {
-    "url": "https://github.com/kozmozio/yonga-js/issues"
+    "url": "https://github.com/kozmozio/yonga-io-js/issues"
   },
   "keywords": [
     "yonga",
