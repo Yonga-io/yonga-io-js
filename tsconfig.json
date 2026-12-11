@@ -12,7 +12,10 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "types": ["node"],
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "yonga-js": ["./src/index.ts"]
+    }
   },
   "include": ["src", "tests", "examples"]
 }
