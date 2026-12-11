@@ -1,5 +1,12 @@
 // Every error is a typed class; rate limits are retried for you.
-import { Yonga, YongaNotFoundError, YongaQuotaExceededError, YongaRateLimitError } from "yonga-js";
+import {
+  Yonga,
+  YongaAuthError,
+  YongaConfigError,
+  YongaNotFoundError,
+  YongaQuotaExceededError,
+  YongaRateLimitError,
+} from "yonga-js";
 
 const yonga = new Yonga({ maxRetries: 2 });
 try {
@@ -11,6 +18,9 @@ try {
       "Not found. Did you mean:",
       data.map((n) => n.slug),
     );
+  } else if (err instanceof YongaConfigError || err instanceof YongaAuthError) {
+    console.error(err.message); // no token, or the token was refused
+    process.exitCode = 1;
   } else if (err instanceof YongaQuotaExceededError) {
     console.log("Monthly quota spent until", err.resetsAt);
   } else if (err instanceof YongaRateLimitError) {

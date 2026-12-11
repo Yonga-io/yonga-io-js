@@ -8,6 +8,8 @@ export type BoolString = "true" | "false";
 
 /** Station or network status. */
 export type ActiveStatus = "active" | "inactive";
+/** Network list filter: `all` returns active and inactive networks. */
+export type NetworkStatusFilter = ActiveStatus | "all";
 
 /** Editorial state of a station's public page. */
 export type WebStatus = "published" | "draft" | "review";
@@ -422,7 +424,7 @@ export interface SlugsParams {
 export interface NetworkListParams extends PageParams {
   search_term?: string;
   network?: string;
-  network_status?: ActiveStatus;
+  network_status?: NetworkStatusFilter;
   type?: string;
   hasPrices?: boolean;
 }

@@ -12,3 +12,6 @@ First release. Supports Yonga API 1.1.x.
 - `status()`.
 - Typed errors for 401, 403, 404, 422, both 429s, 5xx, timeouts and connection failures.
 - Helpers: `toCoordinates`, `toBool`, `speedBucket`, `parseRateLimit`.
+- `YONGA_TIMEOUT_MS=0` (or `timeoutMs: 0`) means the default timeout.
+- `debug: true` logs to stderr.
+- `networks.list()` accepts `network_status: "all"`.

@@ -18,8 +18,10 @@ npm i yonga-js
 ## 2. Get a token
 
 1. Create a free account at [dash.yonga.io/register](https://dash.yonga.io/register?utm_source=github&utm_medium=oss&utm_campaign=yonga-io-js) and confirm your email.
-2. Sign in at [dash.yonga.io](https://dash.yonga.io). On the home page, under **API tokens**, create a token.
+2. Sign in at [dash.yonga.io](https://dash.yonga.io). On the home page, under **API Anahtarlarım** (your API keys, [dash.yonga.io/#api-anahtarlari](https://dash.yonga.io/#api-anahtarlari)), create a token.
 3. `export YONGA_API_TOKEN="your-token"`
+
+The same token works for the REST API and the [Yonga MCP server](https://github.com/Yonga-io/yonga-io-mcp-quickstart).
 
 ## 3. Quick start
 
@@ -149,12 +151,25 @@ try {
 new Yonga({
   token: "…", // default: YONGA_API_TOKEN
   baseUrl: "https://dash.yonga.io/api", // default: YONGA_API_BASE_URL
-  timeoutMs: 15_000, // default: YONGA_TIMEOUT_MS
+  timeoutMs: 15_000, // default: YONGA_TIMEOUT_MS; 0 or invalid means the default
   maxRetries: 2, // default: YONGA_MAX_RETRIES
   fetch: customFetch, // e.g. a proxy-aware fetch
   headers: { "X-Request-Id": "…" },
-  debug: true, // one log line per request; never logs the token
+  debug: true, // one line per request to stderr; never logs the token
 });
+```
+
+Debug lines include the full query string, so in a bot or app they contain your users' coordinates. Keep `debug` off in production, or pass a function that drops them.
+
+On Cloudflare Workers, Deno and other runtimes without `process.env`, pass the token yourself:
+
+```ts
+export default {
+  async fetch(request: Request, env: { YONGA_API_TOKEN: string }) {
+    const yonga = new Yonga({ token: env.YONGA_API_TOKEN });
+    // …
+  },
+};
 ```
 
 ## 8. Types and raw values
@@ -186,9 +201,9 @@ Quota and rate limits are per account and shared by every token, the REST API an
 
 ## 10. Using an AI assistant instead
 
-To ask questions in Claude, Cursor or VS Code rather than write code, connect the Yonga MCP server: [yonga-io-mcp-quickstart](https://github.com/kozmozio/yonga-io-mcp-quickstart).
+To ask questions in Claude, Cursor or VS Code rather than write code, connect the Yonga MCP server: [yonga-io-mcp-quickstart](https://github.com/Yonga-io/yonga-io-mcp-quickstart).
 
-The Python client with the same methods: [yonga-io-py](https://github.com/kozmozio/yonga-io-py).
+The Python client with the same methods: [yonga-io-py](https://github.com/Yonga-io/yonga-io-py).
 
 ## 11. License and contributing
 

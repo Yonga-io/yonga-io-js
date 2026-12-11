@@ -46,7 +46,8 @@ export class Stations {
   nearby(params: NearbyParams & { fields: "full" }): Promise<Page<StationFull>>;
   nearby(params: NearbyParams): Promise<Page<StationSparse>>;
   nearby(params: NearbyParams): Promise<Page<StationFull | StationSummary | StationSparse>> {
-    return this.#client.page("/charging-stations", { fields: "summary", ...params });
+    const { fields = "summary", ...rest } = params;
+    return this.#client.page("/charging-stations", { ...rest, fields });
   }
 
   /**

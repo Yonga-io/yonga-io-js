@@ -58,6 +58,11 @@ function envInt(value: string | undefined): number | undefined {
   return Number.isInteger(n) && n >= 0 ? n : undefined;
 }
 
+/** A timeout of 0 would abort every request, so 0 (or anything not positive) means "use the default". */
+function positive(n: number | undefined): number | undefined {
+  return n !== undefined && Number.isFinite(n) && n > 0 ? n : undefined;
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -105,7 +110,8 @@ export class Yonga {
     const env = readEnv();
     this.#token = options.token ?? (env.YONGA_API_TOKEN?.trim() || undefined);
     this.baseUrl = (options.baseUrl ?? env.YONGA_API_BASE_URL ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
-    this.timeoutMs = options.timeoutMs ?? envInt(env.YONGA_TIMEOUT_MS) ?? DEFAULT_TIMEOUT_MS;
+    this.timeoutMs =
+      positive(options.timeoutMs) ?? positive(envInt(env.YONGA_TIMEOUT_MS)) ?? DEFAULT_TIMEOUT_MS;
     this.maxRetries = options.maxRetries ?? envInt(env.YONGA_MAX_RETRIES) ?? DEFAULT_MAX_RETRIES;
 
     const f = options.fetch ?? globalThis.fetch;
@@ -116,7 +122,7 @@ export class Yonga {
     this.#headers = options.headers ?? {};
     this.#log =
       options.debug === true
-        ? (line) => console.debug(line)
+        ? (line) => console.error(line)
         : typeof options.debug === "function"
           ? options.debug
           : null;

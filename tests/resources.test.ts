@@ -59,6 +59,12 @@ describe("stations", () => {
     expect(query(calls[0]!).fields).toBe("full");
   });
 
+  it("nearby keeps summary rows when fields is passed as undefined", async () => {
+    const { yonga, calls } = client("stations/nearby");
+    await yonga.stations.nearby({ latitude: 1, longitude: 2, fields: undefined });
+    expect(query(calls[0]!).fields).toBe("summary");
+  });
+
   it("get fetches one station by slug", async () => {
     const { yonga, calls } = client("stations/get");
     const res = await yonga.stations.get("corumbel-dc");

@@ -44,6 +44,12 @@ describe("configuration", () => {
     expect(calls[0]?.headers.Authorization).toBe("Bearer env-token");
   });
 
+  it("treats a timeout of 0 as the default instead of aborting every request", async () => {
+    vi.stubEnv("YONGA_TIMEOUT_MS", "0");
+    expect(new Yonga({ token: "t" }).timeoutMs).toBe(15_000);
+    expect(new Yonga({ token: "t", timeoutMs: 0 }).timeoutMs).toBe(15_000);
+  });
+
   it("prefers explicit options over the environment", async () => {
     vi.stubEnv("YONGA_API_TOKEN", "env-token");
     const { fetch, calls } = seqFetch("stations/list-full");
